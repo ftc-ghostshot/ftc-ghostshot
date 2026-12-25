@@ -1,0 +1,15 @@
+{
+  "name": "ftc-ghostshot-site",
+  "private": true,
+  "description": "Build tooling for the FTC GhostShot landing page (docs/index.html). The library itself has no dependencies.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node check/build.mjs",
+    "check": "node check/build.mjs --check"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.180.0"
+  }
+}

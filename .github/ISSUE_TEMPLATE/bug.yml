@@ -1,0 +1,44 @@
+name: Bug report
+description: GhostShot gave a wrong answer, threw an error, or did not compile.
+title: "Bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please leave out full names, contact details and photos of minors.
+        If this could be a security problem, do not post it here. Use the "Report a vulnerability" button on the Security tab.
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit of GhostShot.java
+    validations:
+      required: true
+  - type: dropdown
+    id: api
+    attributes:
+      label: Which call?
+      options:
+        - GhostShot.lead
+        - GhostShot.adjust
+        - GhostFit
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Include the numbers you passed in (position, goal) and what came back, if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to see it again
+      description: A few lines of code, or the steps you took. A failing test is even better.
+  - type: textarea
+    id: env
+    attributes:
+      label: Setup
+      description: Android Studio or OnBot Java, the SDK version, and the localizer if it matters.

@@ -1,0 +1,70 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+}
+
+// JitPack builds a public repo from a git tag and uses the tag text as the version, so the tag is v0.4.0
+// and the dependency is com.github.ftc-ghostshot:ftc-ghostshot:v0.4.0. A local publish can use the same text:
+//   ./gradlew publishAllPublicationsToLocalRepository -PlocalRepo=/some/folder -PpubVersion=v0.4.0
+group = 'com.github.ftc-ghostshot'
+version = findProperty('pubVersion') ?: '0.4.0'
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    withSourcesJar()
+}
+
+// the MIT notice travels with every JAR
+tasks.withType(Jar).configureEach {
+    from('LICENSE') {
+        into 'META-INF'
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 8          // Java 8 bytecode and API, like the FTC SDK
+    options.encoding = 'UTF-8'
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.10.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+    testLogging {
+        events 'passed', 'failed', 'skipped'
+        exceptionFormat = 'full'
+    }
+}
+
+publishing {
+    publications {
+        release(MavenPublication) {
+            from components.java
+            artifactId = 'ftc-ghostshot'
+            pom {
+                name = 'FTC GhostShot'
+                description = 'One-line lead for a stand-still FTC shooter: estimates velocity from positions.'
+                licenses {
+                    license {
+                        name = 'MIT License'
+                        url = 'https://opensource.org/licenses/MIT'
+                    }
+                }
+            }
+        }
+    }
+    repositories {
+        maven {
+            // ./gradlew publishAllPublicationsToLocalRepository -PlocalRepo=/some/folder
+            name = 'local'
+            url = uri(findProperty('localRepo') ?: layout.buildDirectory.dir('local-repo'))
+        }
+    }
+}

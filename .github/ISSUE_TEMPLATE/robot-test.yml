@@ -1,0 +1,99 @@
+name: Robot test report
+description: You tried GhostShot on a real robot. Tell us what happened. This is the most useful thing you can send.
+title: "Robot test: "
+labels: ["robot-test"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. So far GhostShot has only been tested in simulation, so a real result, good or bad, helps more than anything else.
+
+        **Please leave out:** full names, contact details, and photos of minors. A team number is fine if you want to give one, and it is optional. Links to videos are fine if nobody's face is the point of the video.
+  - type: input
+    id: team
+    attributes:
+      label: Team number (optional)
+      description: Leave it blank if you would rather not say.
+  - type: dropdown
+    id: api
+    attributes:
+      label: Which call did you use?
+      options:
+        - GhostShot.lead (the one line, no velocity)
+        - GhostShot.adjust (you gave it a velocity)
+        - Something else (say in the notes)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit of GhostShot.java
+      description: For example 0.3.0, or the first 7 characters of a commit.
+    validations:
+      required: true
+  - type: input
+    id: localizer
+    attributes:
+      label: Localizer
+      description: For example two-pod odometry with an IMU, three-wheel odometry, an optical tracking sensor. Say which library reads it if you know.
+    validations:
+      required: true
+  - type: input
+    id: loop
+    attributes:
+      label: Loop time
+      description: How often your loop runs and reads the localizer, for example "about 20 ms". Say if the localizer updates slower than the loop.
+    validations:
+      required: true
+  - type: dropdown
+    id: shooter
+    attributes:
+      label: Shooter type
+      options:
+        - Turret (the shooter turns, the robot may drive any way)
+        - Fixed (the robot turns to aim)
+        - Other (say in the notes)
+    validations:
+      required: true
+  - type: input
+    id: speed
+    attributes:
+      label: Robot speed while shooting
+      description: Give the number and the unit, for example "about 20 in/s across the goal". Say which way you drove.
+    validations:
+      required: true
+  - type: input
+    id: off
+    attributes:
+      label: Shots with GhostShot OFF (taken / made)
+      description: For example "10 taken, 3 made".
+    validations:
+      required: true
+  - type: input
+    id: on
+    attributes:
+      label: Shots with GhostShot ON (taken / made)
+      description: For example "10 taken, 8 made". Use the same speed and direction as above.
+    validations:
+      required: true
+  - type: input
+    id: parked
+    attributes:
+      label: Parked shots, ON versus OFF (optional)
+      description: Parked shots should be the same either way. Did you see any difference?
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: What went wrong or surprised you? Which way did the misses go? Did you change flightSeconds?
+  - type: input
+    id: video
+    attributes:
+      label: Video link (optional)
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Before you send
+      options:
+        - label: I have not put full names, contact details or photos of minors in this report.
+          required: true

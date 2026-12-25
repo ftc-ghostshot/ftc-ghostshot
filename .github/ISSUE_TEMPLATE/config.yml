@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security problem privately
+    url: https://github.com/ftc-ghostshot/ftc-ghostshot/security/advisories/new
+    about: Use this instead of a public issue if you found something that could be misused.
+  - name: Read the README first
+    url: https://github.com/ftc-ghostshot/ftc-ghostshot#readme
+    about: Units, flight time, the driving test and the limits are explained there.

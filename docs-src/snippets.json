@@ -1,0 +1,60 @@
+{
+ "_doc": "Row = [text, source]. source: readme (check/sync.mjs requires the line in the library README) or yours (your own code, shown for placement). check/snippets.mjs compiles the Java blocks and RUNS the use block through the 13 firing-rule cases (check/cases.mjs); check/kotlin.mjs does the same with the Kotlin. TABLE_MIN, TABLE_MAX and FLIGHT_SECONDS are left undefined on purpose: a team has to put its own measured numbers in. parked and readyToShoot are the team's own too. title, head and note are the step-2 heading, the code box's heading and the sentence under the heading.",
+ "init": {
+  "java": [
+   ["// top of the file: import ghostshot.GhostShot;", "yours"],
+   ["// your numbers, measured on your robot:", "yours"],
+   ["// FLIGHT_SECONDS: ball leaves to ball lands, on video", "yours"],
+   ["// TABLE_MIN, TABLE_MAX: nearest, farthest tuned distance", "yours"],
+   ["GhostShot.reset();", "readme"],
+   ["GhostShot.enabled = true;", "readme"],
+   ["GhostShot.flightSeconds = FLIGHT_SECONDS;", "readme"]
+  ],
+  "kotlin": [
+   ["// your numbers, measured on your robot:", "yours"],
+   ["// FLIGHT_SECONDS: ball leaves to ball lands, on video", "yours"],
+   ["// TABLE_MIN, TABLE_MAX: nearest, farthest tuned distance", "yours"],
+   ["ghostshot.GhostShot.reset()", "yours"],
+   ["ghostshot.GhostShot.enabled = true", "yours"],
+   ["ghostshot.GhostShot.flightSeconds = FLIGHT_SECONDS", "yours"]
+  ]
+ },
+ "use": {
+  "title": "2. Run your shot code on the spot",
+  "head": "Every loop",
+  "note": "ghost.x, ghost.y: shot code only. Drive on x, y.",
+  "java": [
+   ["// x, y: your turret pivot on the field, read this loop", "yours"],
+   ["GhostShot.Shot ghost = GhostShot.lead(x, y, goalX, goalY);", "readme"],
+   ["double d = Math.hypot(goalX - ghost.x, goalY - ghost.y);  // was x, y", "readme"],
+   ["", "yours"],
+   ["// parked: your drive code knows the robot has really stopped", "yours"],
+   ["boolean canShoot = d >= TABLE_MIN && d <= TABLE_MAX", "readme"],
+   ["    && (!GhostShot.enabled || ghost.valid || parked);", "readme"],
+   ["if (canShoot) {", "readme"],
+   ["  shooter.setTarget(speedFor(d));  // your own lookup", "yours"],
+   ["  hood.set(hoodFor(d));", "yours"],
+   ["  turret.aimFieldAngle(Math.atan2(goalY - ghost.y, goalX - ghost.x));", "yours"],
+   ["}", "yours"],
+   ["// your own checks: wheel at speed, turret on target, button", "yours"],
+   ["if (canShoot && readyToShoot) feeder.fire();", "readme"]
+  ],
+  "kotlin": [
+   ["// x, y: your turret pivot on the field, read this loop", "yours"],
+   ["val ghost = ghostshot.GhostShot.lead(x, y, goalX, goalY)", "readme"],
+   ["val d = Math.hypot(goalX - ghost.x, goalY - ghost.y)  // was x, y", "yours"],
+   ["", "yours"],
+   ["// parked: your drive code knows the robot has really stopped", "yours"],
+   ["val canShoot = d >= TABLE_MIN && d <= TABLE_MAX &&", "yours"],
+   ["    (!ghostshot.GhostShot.enabled || ghost.valid || parked)", "yours"],
+   ["if (canShoot) {", "yours"],
+   ["  shooter.setTarget(speedFor(d))  // your own lookup", "yours"],
+   ["  hood.set(hoodFor(d))", "yours"],
+   ["  turret.aimFieldAngle(Math.atan2(goalY - ghost.y, goalX - ghost.x))", "yours"],
+   ["}", "yours"],
+   ["// your own checks: wheel at speed, turret on target, button", "yours"],
+   ["if (canShoot && readyToShoot) feeder.fire()", "yours"]
+  ]
+ },
+ "need": "Needs odometry x, y, a shot table that hits when parked, and aiming code. Not for camera-only aiming. Replaces lead code."
+}

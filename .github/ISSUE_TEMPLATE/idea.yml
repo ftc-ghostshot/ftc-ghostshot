@@ -1,0 +1,28 @@
+name: Idea
+description: Something GhostShot could do, or a way to make it easier to try.
+title: "Idea: "
+labels: ["idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        GhostShot is meant to stay small: one core file, no dependencies. Ideas that keep it that way are the easiest to say yes to.
+        Please leave out full names, contact details and photos of minors.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do, and what gets in the way?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to see?
+  - type: dropdown
+    id: help
+    attributes:
+      label: Could you help build it?
+      options:
+        - "Yes, I could send a pull request"
+        - "I could test it on a robot"
+        - "No, I am only suggesting it"
